@@ -23,6 +23,11 @@ else
 fi
 command -v python3 >/dev/null 2>&1 && ok "Python $(python3 --version | awk '{print $2}')" || fail "python3 missing"
 command -v git >/dev/null 2>&1     && ok "git $(git --version | awk '{print $3}')" || fail "git missing"
+if [ -n "$(git config --global user.name 2>/dev/null || true)" ] && [ -n "$(git config --global user.email 2>/dev/null || true)" ]; then
+  ok "git global identity configured ($(git config --global user.name))"
+else
+  warn "git global user.name/user.email not configured"
+fi
 command -v gh >/dev/null 2>&1      && ok "gh CLI $(gh --version | head -n 1 | awk '{print $3}')" || warn "gh CLI missing (optional)"
 command -v rg >/dev/null 2>&1      && ok "ripgrep (rg) available" || warn "ripgrep (rg) missing — agy-fast uses Node.js fallback"
 command -v uv >/dev/null 2>&1      && ok "uv available" || warn "uv missing (needed for freecad-mcp)"
@@ -73,8 +78,21 @@ fi
 
 command -v graphify-mcp >/dev/null 2>&1 && ok "graphify-mcp binary found" || warn "graphify-mcp binary not on PATH"
 command -v freecadcmd >/dev/null 2>&1   && ok "freecadcmd binary found" || warn "freecadcmd binary not on PATH"
-(echo >/dev/tcp/127.0.0.1/3900) 2>/dev/null && ok "VoiceStudio MCP (127.0.0.1:3900) reachable" || warn "VoiceStudio MCP (127.0.0.1:3900) offline (start app when needed)"
-(echo >/dev/tcp/127.0.0.1/4731) 2>/dev/null && ok "Drift MCP (127.0.0.1:4731) reachable" || warn "Drift MCP (127.0.0.1:4731) offline (start daemon when needed)"
+if (echo >/dev/tcp/127.0.0.1/3900) 2>/dev/null; then
+  ok "VoiceStudio MCP (127.0.0.1:3900) online"
+elif [ -x "${HOME}/.local/bin/VoiceStudio" ] || command -v VoiceStudio >/dev/null 2>&1; then
+  ok "VoiceStudio installed (on-demand desktop MCP; port 3900 idle)"
+else
+  warn "VoiceStudio not installed and port 3900 unreachable"
+fi
+
+if (echo >/dev/tcp/127.0.0.1/4731) 2>/dev/null; then
+  ok "Drift MCP (127.0.0.1:4731) online"
+elif command -v flatpak >/dev/null 2>&1 && flatpak info org.cutwire.Drift >/dev/null 2>&1; then
+  ok "Drift Flatpak installed (on-demand desktop MCP; port 4731 idle)"
+else
+  warn "Drift not installed and port 4731 unreachable"
+fi
 
 echo ""
 echo "Summary: ${PASS} OK · ${WARN} WARN · ${FAIL} FAIL"
