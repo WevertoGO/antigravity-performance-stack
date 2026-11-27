@@ -1,0 +1,69 @@
+{
+  "name": "antigravity-performance-stack",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-27",
+  "antigravityCliTested": "1.5.18",
+  "plugins": [
+    {
+      "name": "agy-fast",
+      "repository": "https://github.com/INK-Q/agy-fast.git",
+      "version": "0.3.2",
+      "installPath": "~/.gemini/config/plugins/agy-fast",
+      "purpose": "Batched MCP search/outline/edit/checks and SessionStart snapshot"
+    }
+  ],
+  "customSkills": [
+    "auto-orchestrator",
+    "free-llm-apis"
+  ],
+  "upstreamRepositories": [
+    {
+      "name": "everything-claude-code",
+      "repository": "https://github.com/affaan-m/everything-claude-code.git",
+      "commit": "90606c8",
+      "category": "skills-and-agents"
+    },
+    {
+      "name": "agency-agents",
+      "repository": "https://github.com/msitarzewski/agency-agents.git",
+      "commit": "4e3ac3c",
+      "category": "specialized-personas"
+    },
+    {
+      "name": "graphify",
+      "repository": "https://github.com/safishamsi/graphify.git",
+      "commit": "c588b72",
+      "category": "ast-knowledge-graph-mcp"
+    },
+    {
+      "name": "awesome-freellm-apis",
+      "repository": "https://github.com/open-free-llm-api/awesome-freellm-apis.git",
+      "commit": "406e927",
+      "category": "free-llm-catalog"
+    },
+    {
+      "name": "asd-ste100-skill",
+      "repository": "https://github.com/danyuchn/asd-ste100-skill.git",
+      "commit": "cd62d29",
+      "category": "technical-writing"
+    },
+    {
+      "name": "SimpleEnglish",
+      "repository": "https://github.com/AminBlg/SimpleEnglish.git",
+      "commit": "a6fcb4f",
+      "category": "technical-writing"
+    },
+    {
+      "name": "VoiceStudio",
+      "repository": "https://github.com/debpalash/VoiceStudio.git",
+      "commit": "c719db9",
+      "category": "local-tts-stt-mcp"
+    },
+    {
+      "name": "freecad-mcp",
+      "repository": "https://github.com/neka-nat/freecad-mcp.git",
+      "commit": "7519746",
+      "category": "cad-mcp"
+    }
+  ]
+}

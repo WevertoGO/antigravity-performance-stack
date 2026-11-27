@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "drift": {
+      "serverUrl": "http://127.0.0.1:4731/mcp",
+      "headers": {
+        "Authorization": "Bearer <REPLACE_WITH_LOCAL_DRIFT_TOKEN>"
+      }
+    },
+    "freecad": {
+      "command": "${HOME}/.local/bin/uv",
+      "args": [
+        "run",
+        "--directory",
+        "${HOME}/.local/share/freecad-mcp-src",
+        "freecad-mcp",
+        "--freecadcmd",
+        "${HOME}/.local/bin/freecadcmd"
+      ]
+    },
+    "graphify": {
+      "command": "${HOME}/.local/bin/graphify-mcp",
+      "args": []
+    },
+    "voicestudio": {
+      "url": "http://127.0.0.1:3900/mcp/",
+      "headers": {
+        "X-OmniVoice-Client-Id": "antigravity"
+      }
+    }
+  }
+}
